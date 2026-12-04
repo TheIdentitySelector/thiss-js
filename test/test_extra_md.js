@@ -1,5 +1,5 @@
 import {assert} from 'chai';
-import {extraMDEndpointFrom, normalizeExtraMD, fetchExtraMD, findExtra} from '../src/extra-md.js';
+import {extraMDEndpointFrom, normalizeExtraMD, fetchExtraMD, findExtra, persistedExtra} from '../src/extra-md.js';
 
 describe('extraMDEndpointFrom', function () {
     it('accepts absolute https URLs', function () {
@@ -69,5 +69,12 @@ describe('findExtra', function () {
         assert.equal(findExtra(list, 'https://b').entityID, 'https://b');
         assert.isUndefined(findExtra(list, 'https://c'));
         assert.isUndefined(findExtra([], 'https://a'));
+    });
+});
+
+describe('persistedExtra', function () {
+    it('keeps only the id and the flag', function () {
+        const [entity] = normalizeExtraMD({'filter-in': [{entityID: 'https://a', title: 'A', domain: 'a.org', title_langs: {sv: 'A'}}]});
+        assert.deepEqual(persistedExtra(entity), {entityID: 'https://a', extra_md: true});
     });
 });

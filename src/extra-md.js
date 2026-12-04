@@ -61,3 +61,9 @@ export function fetchExtraMD(url) {
 export function findExtra(entities, entityID) {
     return entities.find(e => e.entityID === entityID);
 }
+
+// What is persisted for a chosen extra entity (decision 12): the id and the
+// flag only. Every other property is read from the endpoint when displayed.
+export function persistedExtra(entity) {
+    return {entityID: entity.entityID, extra_md: true};
+}
