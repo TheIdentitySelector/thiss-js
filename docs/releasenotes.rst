@@ -466,3 +466,8 @@ Version 4.0.26
 * Filtering-in: of a chosen added institution only the identifier and the
   mark are persisted; title and the rest are read from the SP's endpoint
   each time.
+* ``MAX_SUGGESTED`` reaches the built bundles: it is declared in the webpack
+  configurations, passed by every Makefile build target and substituted at
+  container start like the other variables (issue #320). Before, both the
+  button and the DS always used the built-in fallback of 5. ``ITEM_TTL`` is
+  wired the same way; it had the same omission.

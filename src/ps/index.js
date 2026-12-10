@@ -22,7 +22,10 @@ let checkboxVisible = false;
 let checkboxInitialized = false;
 
 const max_cache_time = 30  * 1000;
-const item_ttl = parseInt(process.env.ITEM_TTL || "3600") * 1000;
+// Seconds; the fallback is applied at runtime on purpose: at build time the
+// value is a placeholder string, so a `||` fallback would be folded away.
+const item_ttl_raw = Number.parseInt(process.env.ITEM_TTL);
+const item_ttl = (Number.isInteger(item_ttl_raw) ? item_ttl_raw : 3600) * 1000;
 
 
 if (!Date.now) {

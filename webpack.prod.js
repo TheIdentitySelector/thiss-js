@@ -16,6 +16,8 @@ module.exports = merge(common, {
       DEFAULT_CONTEXT: "${DEFAULT_CONTEXT}",
       WHITELIST: "${WHITELIST}",
       MIN_SEARCH_LENGTH: "${MIN_SEARCH_LENGTH}",
+      MAX_SUGGESTED: "${MAX_SUGGESTED}",
+      ITEM_TTL: "${ITEM_TTL}",
       SAA_COMPLIANT_BROWSERS: 'chrome, chromium, edge, edge-chromium, vivaldi'
     })
   ]

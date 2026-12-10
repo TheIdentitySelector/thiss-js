@@ -25,6 +25,8 @@ module.exports = merge(common, {
        NODE_ENV: 'development',
        DEBUG: true,
        MIN_SEARCH_LENGTH: '3',
+       MAX_SUGGESTED: '5',
+       ITEM_TTL: '3600',
        SAA_COMPLIANT_BROWSERS: 'chrome, chromium, edge, edge-chromium, vivaldi'
   })]
 });

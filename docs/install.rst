@@ -31,6 +31,7 @@ The thiss-js button component is partially configured by the caller that can pas
 * MIN_SEARCH_LENGTH: Controls the minimum number of characters that must be entered into the DS search input to start an MDQ search
 * SAA_COMPLIANT_BROWSERS: Comma separated list of browsers that implement the Storage Access API with handler for localStorage (at this point (July 2025) only chrome and chromium derivatives).
 * MAX_SUGGESTED: Maximum number of suggested institutions that SPs can set.
+* ITEM_TTL: Seconds a remembered institution stays stored without its metadata being refreshed before the persistence service removes it (default 3600).
 
 *Configuration related to access control*
 

@@ -35,7 +35,7 @@ process_file() {
     case "$src_file" in
         *.js|*.html|*.css)
             echo "  Processing $src_file -> $dst_file"
-            envsubst '$MDQ_URL,$PERSISTENCE_URL,$SEARCH_URL,$STORAGE_DOMAIN,$LOGLEVEL,$COMPONENT_URL,$WHITELIST,$DEFAULT_CONTEXT,$BASE_URL,$MIN_SEARCH_LENGTH,$SAA_COMPLIANT_BROWSERS' < "$src_file" > "$dst_file"
+            envsubst '$MDQ_URL,$PERSISTENCE_URL,$SEARCH_URL,$STORAGE_DOMAIN,$LOGLEVEL,$COMPONENT_URL,$WHITELIST,$DEFAULT_CONTEXT,$BASE_URL,$MIN_SEARCH_LENGTH,$MAX_SUGGESTED,$ITEM_TTL,$SAA_COMPLIANT_BROWSERS' < "$src_file" > "$dst_file"
             ;;
         *)
             echo "  Copying $src_file -> $dst_file"
@@ -100,7 +100,7 @@ copy_entry_points_to_new() {
         # Process with modified COMPONENT_URL that points to /new/cta/
         local NEW_COMPONENT_URL="${BASE_URL}new/cta/"
         echo "  Processing $src_thiss -> $dst_thiss (with COMPONENT_URL=$NEW_COMPONENT_URL)"
-        COMPONENT_URL="$NEW_COMPONENT_URL" envsubst '$MDQ_URL,$PERSISTENCE_URL,$SEARCH_URL,$STORAGE_DOMAIN,$LOGLEVEL,$COMPONENT_URL,$WHITELIST,$DEFAULT_CONTEXT,$BASE_URL,$MIN_SEARCH_LENGTH,$SAA_COMPLIANT_BROWSERS' < "$src_thiss" > "$dst_thiss"
+        COMPONENT_URL="$NEW_COMPONENT_URL" envsubst '$MDQ_URL,$PERSISTENCE_URL,$SEARCH_URL,$STORAGE_DOMAIN,$LOGLEVEL,$COMPONENT_URL,$WHITELIST,$DEFAULT_CONTEXT,$BASE_URL,$MIN_SEARCH_LENGTH,$MAX_SUGGESTED,$ITEM_TTL,$SAA_COMPLIANT_BROWSERS' < "$src_thiss" > "$dst_thiss"
         echo "  Copied thiss.js to /new/thiss.js"
     fi
 }
