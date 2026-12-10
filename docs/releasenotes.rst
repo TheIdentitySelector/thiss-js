@@ -454,3 +454,15 @@ Version 4.0.25
 * Fix some styling issues
 * Help Center articles translated to Swedish and Spanish. German and Hungarian
   still fall back to English for the articles.
+
+Version 4.0.26
+--------------
+
+* The discovery response warning (``warnDR``) compares the return URL with
+  the SP's DiscoveryResponse endpoints by scheme, host, port and path, with
+  the query string ignored, instead of by string prefix, so a lookalike path
+  no longer passes (issue #319). The flag still adds no security, as the
+  documentation now says; it is for testing the warning.
+* Filtering-in: of a chosen added institution only the identifier and the
+  mark are persisted; title and the rest are read from the SP's endpoint
+  each time.

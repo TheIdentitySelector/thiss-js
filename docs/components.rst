@@ -203,7 +203,7 @@ An SP can offer institutions that are not in the metadata aggregated by the MDQ 
     }
 
 The URL is passed as `extraMDEndpoint`. In the DS the institutions appear under the search box in a section headed "Institutions added by <your SP>", with an info icon opening the Help Center article explaining them, both at first use and after "Add another
-institution". Searching replaces the section; they are not part of the search results. A chosen institution is remembered like any other, with a mark saying it came from extra metadata. Later, the button and the DS only offer it when the page they run for passes an `extraMDEndpoint` that still lists it; otherwise it is left out, so the institutions one SP adds are never offered on another SP. When the button finds both federated and extra remembered institutions, it shows the most recently used federated one.
+institution". Searching replaces the section; they are not part of the search results. Of a chosen institution only the identifier is remembered, with a mark saying it came from extra metadata; everything else is read from the endpoint each time it is shown. Later, the button and the DS only offer it when the page they run for passes an `extraMDEndpoint` that still lists it; otherwise it is left out, so the institutions one SP adds are never offered on another SP. When the button finds both federated and extra remembered institutions, it shows the most recently used federated one.
 
 With Shibboleth SP the parameter goes in the discovery URL. The value is percent-encoded and, being inside an XML attribute, any `&` in the resulting URL is written as `&amp;`:
 
@@ -307,7 +307,15 @@ is configured to be sent to an endpoint not in the metadata.
 At this point in time, not many SP's are publishing DiscoveryResponse elements
 in their metadata. The warning will be shown when the flag is enabled, the SP's
 metadata contains at least one DiscoveryResponse element, and the discovery
-response is not among them.
+response is not among them. The discovery response URL matches a
+DiscoveryResponse element when scheme, host, port and path are equal; its
+query string is ignored, as the SAML Identity Provider Discovery profile
+requires.
+
+The flag adds no security. The check runs only when the flag is present in
+the DS URL, and whoever forges a DS URL leaves it out. It exists so that the
+warning can be tested and shown. It will go away when the warning is shown by
+default.
 
 To display the warning in the DS page you have to add a `warnDR=true` parameter
 to the URL of the discovery service configured into the SP software.
