@@ -45,6 +45,7 @@ import {showSuggested} from "./suggested.js";
 import {initHelp, setHelpSp} from "./help.js";
 import {selectExtra, extraEntities} from "./extra.js";
 import {findExtra} from "../extra-md.js";
+import {returnMatches} from "../return-url.js";
 require("./bootstrap-list-filter.src.js");
 require("./ds-widget.js");
 const item_ttl = parseInt(process.env.ITEM_TTL || "3600") * 1000;
@@ -529,20 +530,16 @@ $(document).ready(function() {
         });
         $("#discovery-response-warning-site").text(spTitle);
 
+        // The return URL against the SP's DiscoveryResponse Locations (issue
+        // #319): origin and path must match, the query string is ignored.
+        // Only with warnDR, and only when the SP publishes Locations.
         let goodReturn = !warnDR;
 
-        if (entity.discovery_responses) {
-            const queryString = window.location.search;
-            const urlParams = new URLSearchParams(queryString);
-            let returnUrl = null;
-            if (urlParams.has('return'))
-                returnUrl = urlParams.get('return')
-
-            entity.discovery_responses.forEach(dr => {
-                if (returnUrl !== null && returnUrl.startsWith(dr)) {
-                    goodReturn = true;
-                }
-            });
+        if (Array.isArray(entity.discovery_responses) && entity.discovery_responses.length > 0) {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (returnMatches(urlParams.get('return'), entity.discovery_responses)) {
+                goodReturn = true;
+            }
         } else {
             goodReturn = true;
         }
