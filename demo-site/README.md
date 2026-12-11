@@ -18,7 +18,8 @@ docker-compose.yml      eight services (plan §1)
 scripts/
   gen-certs.sh          one-time SAML keypairs + htpasswd + embeds X509 into the XML
   gen-tls-local.sh      TLS_MODE=local: mints browser TLS certs into certs/
-  render.sh             fills every *.tmpl from .env (+ cert bodies)
+  render.sh             fills every *.tmpl from .env (+ cert bodies); writes the
+                        thiss-js versions into .env from ../Makefile
   up.sh                 bring-up wrapper; the only thing that branches on TLS_MODE
 metadata/               XML EntityDescriptors (.tmpl) + discojson + trustinfo
   logos/                invented per-entity SVG logos; render.sh inlines each as
@@ -76,7 +77,7 @@ cp .env.example .env
 $EDITOR .env                 # TLS_MODE, domains, VM_IP or LETSENCRYPT_EMAIL, demo user
 
 ./scripts/gen-certs.sh       # once: SAML keypairs + htpasswd, embeds certs, renders templates
-docker compose build         # builds thiss (from ../) and mdq (from ../thiss-mdq) and the SP image
+docker compose build         # builds thiss (from ../, at the Makefile VERSION) and mdq (from ../thiss-mdq) and the SP image
 ./scripts/up.sh              # renders again, handles TLS mode, docker compose up -d
 ```
 

@@ -26,6 +26,21 @@ source "$ROOT/.env"
 [ -f "$HERE/.certs-env.sh" ] && source "$HERE/.certs-env.sh"
 set +a
 
+# thiss image versions (issue #321): the root Makefile is the only source. The
+# two lines are kept in .env, not only exported, so that plain `docker compose`
+# commands, which read .env themselves, build the same version.
+MAKEFILE="$ROOT/../Makefile"
+for pair in THISS_VERSION:VERSION THISS_PREV_VERSION:PREV_VERSION; do
+    var="${pair%%:*}"; val="$(sed -n "s/^${pair##*:}:=//p" "$MAKEFILE")"
+    [ -n "$val" ] || { echo "ERROR: ${pair##*:} not found in $MAKEFILE" >&2; exit 1; }
+    if grep -q "^$var=" "$ROOT/.env"; then
+        sed -i "s|^$var=.*|$var=$val|" "$ROOT/.env"
+    else
+        printf '%s=%s\n' "$var" "$val" >> "$ROOT/.env"
+    fi
+    export "$var=$val"
+done
+
 # Entity logos: base64-encode the committed SVG sources (metadata/logos/) into
 # inline data: URLs, so every entity carries its icon directly in metadata.json
 # and its SAML descriptor — no separate logo hosting. Names mirror the entities

@@ -471,3 +471,6 @@ Version 4.0.26
   container start like the other variables (issue #320). Before, both the
   button and the DS always used the built-in fallback of 5. ``ITEM_TTL`` is
   wired the same way; it had the same omission.
+* Demo site: the thiss-js image is built at the version the root Makefile
+  names; ``scripts/render.sh`` copies ``VERSION`` and ``PREV_VERSION`` into
+  ``.env``. Before, ``.env.example`` pinned 2.1.179 (issue #321).

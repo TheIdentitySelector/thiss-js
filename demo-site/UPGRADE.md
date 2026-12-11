@@ -13,8 +13,9 @@ application, a new image, and a recreated container.
 
 1. In the repo root, set `VERSION` in the `Makefile` and run `make build`. It
    writes `dist-pre/<VERSION>/` and checks the wire surface.
-2. In `.env`, set `THISS_VERSION` to that version and `THISS_PREV_VERSION` to
-   the version that was running.
+2. Run `scripts/render.sh`. It copies `VERSION` and `PREV_VERSION` from the
+   Makefile into `.env` as `THISS_VERSION` and `THISS_PREV_VERSION`; nothing
+   to edit by hand.
 3. Rebuild and recreate only that service:
 
    ```bash

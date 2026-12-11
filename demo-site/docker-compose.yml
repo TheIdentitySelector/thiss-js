@@ -45,6 +45,9 @@ services:
       - nginx-proxy
     environment:
       DEFAULT_EMAIL: ${LETSENCRYPT_EMAIL}
+      # The companion shares named volumes with nginx-proxy instead of using
+      # volumes_from, so it cannot discover the proxy container by itself.
+      NGINX_PROXY_CONTAINER: nginx-proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./certs:/etc/nginx/certs
