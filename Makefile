@@ -1,6 +1,6 @@
-VERSION:=4.0.25
+VERSION:=4.0.26
 PREV_VERSION:=4.0.10
-PRE_RELEASE:=false
+PRE_RELEASE:=true
 PWD:=$(shell pwd)
 NAME:=thiss-js
 REGISTRY:=docker.sunet.se
