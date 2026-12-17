@@ -455,7 +455,7 @@ Version 4.0.25
 * Help Center articles translated to Swedish and Spanish. German and Hungarian
   still fall back to English for the articles.
 
-Version 4.0.26
+Version 4.0.27
 --------------
 
 * The discovery response warning (``warnDR``) compares the return URL with
