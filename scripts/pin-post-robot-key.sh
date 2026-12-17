@@ -18,7 +18,11 @@
 # the behavioral patch. The min/ie variants and globals.js get the key pin
 # only and must not be bundled.
 set -eu
-dir=node_modules/post-robot
+# The installed post-robot, resolved rather than hardcoded: when this script
+# runs as a dependency's postinstall, npm has hoisted post-robot into the
+# consuming project's node_modules and node_modules/post-robot does not exist
+# next to this package (thiss-js issue #322).
+dir=$(node -p "require('path').dirname(require.resolve('post-robot/package.json'))")
 
 # 1. Key pin, all variants.
 for f in "$dir"/globals.js "$dir"/dist/post-robot.js "$dir"/dist/post-robot.min.js "$dir"/dist/post-robot.ie.js "$dir"/dist/post-robot.ie.min.js; do

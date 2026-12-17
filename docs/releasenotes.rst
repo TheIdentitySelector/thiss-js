@@ -474,3 +474,7 @@ Version 4.0.26
 * Demo site: the thiss-js image is built at the version the root Makefile
   names; ``scripts/render.sh`` copies ``VERSION`` and ``PREV_VERSION`` into
   ``.env``. Before, ``.env.example`` pinned 2.1.179 (issue #321).
+* A fresh clone installs again (issue #322): thiss-ds 4.0.3 resolves the
+  location of post-robot in its postinstall instead of assuming a nested copy,
+  and so does ``scripts/pin-post-robot-key.sh`` here; ``Dockerfile.build``
+  copies ``scripts/`` so the postinstall can run inside the builder image.
